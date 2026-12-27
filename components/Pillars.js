@@ -21,7 +21,7 @@ function AxisLabel({ children, className }) {
 export default function Pillars() {
   return (
     <section id="pillars" className="paper relative border-b-2 border-ink">
-      <div className="mx-auto max-w-[1320px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+      <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-12">
           <h2 className="display text-[clamp(2.4rem,5vw,4.6rem)] lg:col-span-9">
             Where business meets technology. Where curiosity becomes capability.
@@ -29,7 +29,7 @@ export default function Pillars() {
 
         </div>
 
-        <div className="relative mt-16 md:mt-20" data-ink>
+        <div className="relative mt-10" data-ink>
           {/* The 2x2 cross. BSAC sits where the axes meet. */}
           <div aria-hidden className="pointer-events-none absolute inset-0 z-10 hidden md:block">
             <span className="axis-y absolute bottom-0 left-1/2 top-0 w-[2px] -translate-x-1/2 bg-ink" />
@@ -54,7 +54,7 @@ export default function Pillars() {
                 className="group relative border-b border-rule transition-colors duration-300 last:border-0 hover:bg-marker/12 focus-within:bg-marker/12 md:border-0"
               >
                 <article
-                  className={`flex h-full flex-col gap-5 py-10 md:px-10 md:py-14 lg:px-16 lg:py-16 ${
+                  className={`flex h-full flex-col gap-3 py-6 md:px-10 lg:px-16 ${
                     i % 2 === 0 ? "md:pr-20 lg:pr-24" : "md:pl-20 lg:pl-24"
                   }`}
                   tabIndex={0}

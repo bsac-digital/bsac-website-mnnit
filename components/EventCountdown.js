@@ -31,7 +31,7 @@ export default function EventCountdown() {
             style={{ "--d": "300ms" }}
           />
         </svg>
-        <p className="tnum relative px-3 font-display text-[clamp(4.5rem,9vw,7rem)] font-black leading-none tracking-[-0.05em]">
+        <p className="tnum relative px-3 font-display text-[clamp(3.5rem,6vw,5rem)] font-black leading-none tracking-[-0.05em]">
           {big}
         </p>
       </div>

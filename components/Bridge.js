@@ -59,7 +59,7 @@ function BridgeDiagram() {
 export default function Bridge() {
   return (
     <section id="bsac-sms" className="relative border-b-2 border-ink bg-marker text-ink">
-      <div className="mx-auto max-w-[1320px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+      <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-10">
         <div className="grid items-center gap-x-12 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="display text-[clamp(2.6rem,5.4vw,5rem)]">
@@ -75,12 +75,12 @@ export default function Bridge() {
         </div>
 
         <ul
-          className="mt-20 grid border-t-2 border-ink sm:grid-cols-2 lg:mt-24 lg:grid-cols-4"
+          className="mt-8 grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4"
           data-ink
           style={{ "--color-marker": "var(--color-paper)" }}
         >
           {goals.map((g) => (
-            <li key={g.id} className="flex flex-col gap-3 border-b-2 border-ink py-8 sm:pr-8 lg:border-b-0 lg:border-r-2 lg:px-8 lg:first:pl-0 lg:last:border-r-0">
+            <li key={g.id} className="flex flex-col gap-3 border-b-2 border-ink py-5 sm:pr-8 lg:border-b-0 lg:border-r-2 lg:px-8 lg:first:pl-0 lg:last:border-r-0">
               <Glyph name={g.id} className="mb-2 h-12 w-12 text-ink" />
               <h3 className="font-display text-[1.45rem] font-black leading-tight tracking-[-0.02em]">{g.title}</h3>
               <p className="font-hand text-[1.2rem] leading-snug">{g.line}</p>

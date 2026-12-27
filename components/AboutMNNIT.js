@@ -10,15 +10,15 @@ export default function AboutMNNIT() {
         <dl className="self-end border-t-2 border-ink lg:col-span-5">
             <div className="flex items-baseline justify-between gap-6 border-b border-rule py-5">
               <dt className="text-ink-2">Established</dt>
-              <dd className="text-right font-display text-2xl font-black">1961</dd>
+              <dd className="text-right font-display text-xl font-black">1961</dd>
             </div>
             <div className="flex items-baseline justify-between gap-6 border-b border-rule py-5">
               <dt className="text-ink-2">Status</dt>
-              <dd className="text-right font-display text-2xl font-black">Institute of National Importance</dd>
+              <dd className="text-right font-display text-xl font-black">Institute of National Importance</dd>
             </div>
             <div className="flex items-baseline justify-between gap-6 border-b border-rule py-5">
               <dt className="text-ink-2">Campus</dt>
-              <dd className="text-right font-display text-2xl font-black">Prayagraj</dd>
+              <dd className="text-right font-display text-xl font-black">Prayagraj</dd>
             </div>
         </dl>
       </div>

@@ -8,7 +8,7 @@ export default function RoadmapsTeaser() {
   const cards = roadmapCards();
   return (
     <section id="roadmaps" className="paper relative border-b-2 border-ink">
-      <div className="mx-auto max-w-[1320px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+      <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:px-10">
         <div className="grid items-end gap-x-12 gap-y-6 lg:grid-cols-12">
           <h2 className="display text-[clamp(2.6rem,5.6vw,5.2rem)] lg:col-span-8">
             Roadmaps to learn it <Underlined>in order.</Underlined>
@@ -18,7 +18,7 @@ export default function RoadmapsTeaser() {
           </p>
         </div>
 
-        <div className="mt-14">
+        <div className="mt-8">
           <HubCards cards={cards} compact />
         </div>
 

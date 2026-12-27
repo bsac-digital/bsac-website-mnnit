@@ -18,7 +18,7 @@ function Tape({ className }) {
 
 function Poster({ event, priority }) {
   return (
-    <figure className="relative mx-auto w-full max-w-[520px] lg:sticky lg:top-[calc(var(--header-h)+28px)]">
+    <figure className="relative mx-auto w-full max-w-[400px] lg:sticky lg:top-[calc(var(--header-h)+28px)]">
       <Tape className="-top-3 left-8 -rotate-6" />
       <Tape className="-top-3 right-8 rotate-[5deg]" />
       <div className="rotate-[-0.6deg] border border-ink/15 bg-white p-2 shadow-[0_18px_40px_-22px_rgb(17_17_17/0.55)] transition-transform duration-500 ease-[var(--ease-out-expo)] hover:rotate-0">
@@ -48,7 +48,7 @@ function Stamp({ icon: Icon, children }) {
 function EventEntry({ event, index }) {
   const closesOn = event.timeline?.find((t) => t.label === "Registration closes")?.date ?? nexaura.date;
   return (
-    <article id={event.id} className="border-t-2 border-ink py-16 lg:py-24" aria-labelledby={`${event.id}-title`}>
+    <article id={event.id} className="border-t-2 border-ink py-10" aria-labelledby={`${event.id}-title`}>
       <div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-12">
         <div className={`lg:col-span-5 lg:self-stretch ${index % 2 === 1 ? "lg:order-2" : ""}`}>
           <Poster event={event} priority={index === 0} />
@@ -100,7 +100,7 @@ function EventEntry({ event, index }) {
 export default function Events() {
   return (
     <section id="events" className="paper relative border-b-2 border-ink">
-      <div className="mx-auto max-w-[1320px] px-4 pt-24 sm:px-6 lg:px-10 lg:pt-32">
+      <div className="mx-auto max-w-[1320px] px-4 pt-12 sm:px-6 lg:px-10">
         <div className="grid items-end gap-10 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <h2 className="display text-[clamp(2.8rem,6.4vw,6rem)]">
