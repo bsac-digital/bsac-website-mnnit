@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRef, useState } from "react";
 import { ArrowRight } from "../Icons";
 import { useAllProgress } from "./progress";
 
@@ -12,14 +13,40 @@ function countDone(entry, total) {
 /** The four roadmaps as cards, each showing the visitor's saved progress. */
 export default function HubCards({ cards, compact = false }) {
   const all = useAllProgress();
-  return (
-    <ul className={`grid gap-5 ${compact ? "md:grid-cols-2" : "md:grid-cols-2"}`}>
+  const track = useRef(null);
+  const [active, setActive] = useState(0);
+
+  // How far each card is from the start of the row.
+  const offset = (el, i) => el.children[i].offsetLeft - el.children[0].offsetLeft;
+
+  const goTo = (i) => {
+    const el = track.current;
+    el.scrollTo({ left: offset(el, Math.max(0, Math.min(i, cards.length - 1))), behavior: "smooth" });
+  };
+
+  const onScroll = () => {
+    const el = track.current;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    let near = 0;
+    cards.forEach((_, i) => {
+      if (Math.abs(offset(el, i) - el.scrollLeft) < Math.abs(offset(el, near) - el.scrollLeft)) near = i;
+    });
+    setActive(atEnd ? cards.length - 1 : near);
+  };
+
+  const arrow = "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-ink transition-colors hover:bg-marker disabled:opacity-30 disabled:hover:bg-transparent";
+  const list = (
+    <ul
+      ref={compact ? track : undefined}
+      onScroll={compact ? onScroll : undefined}
+      className={compact ? "flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 pr-2 pt-2 pl-1 [scrollbar-width:none]" : "grid gap-5 md:grid-cols-2"}
+    >
       {cards.map((c, i) => {
         const done = countDone(all[c.slug], c.total);
         const p = c.total ? done / c.total : 0;
         const started = done > 0;
         return (
-          <li key={c.slug}>
+          <li key={c.slug} className={compact ? "w-[85%] shrink-0 snap-start sm:w-[60%] lg:w-[42%]" : ""}>
             <Link
               href={`/roadmaps/${c.slug}`}
               className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-ink bg-paper text-ink no-underline shadow-[0_0_0_0_rgb(17_17_17)] transition-[transform,box-shadow] duration-300 ease-[var(--ease-out-expo)] hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[6px_6px_0_0_rgb(17_17_17)]"
@@ -63,5 +90,37 @@ export default function HubCards({ cards, compact = false }) {
         );
       })}
     </ul>
+  );
+
+  if (!compact) return list;
+
+  return (
+    <div>
+      {list}
+      <div className="mt-5 flex items-center gap-4">
+        <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} aria-label="Previous roadmap" className={arrow}>
+          <ArrowRight className="h-5 w-5 rotate-180" />
+        </button>
+
+        {/* The path: one stop per roadmap, joined by a dashed line. */}
+        <ol className="flex flex-1 items-center">
+          {cards.map((c, i) => (
+            <li key={c.slug} className="flex flex-1 items-center last:flex-none">
+              <button type="button" onClick={() => goTo(i)} aria-label={`Show ${c.name}`} aria-current={i === active ? "step" : undefined}
+                className={`tnum flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-ink font-cond text-sm font-bold transition-colors ${i <= active ? "bg-marker" : "bg-paper"}`}>
+                {i + 1}
+              </button>
+              {i < cards.length - 1 && (
+                <span aria-hidden className={`flex-1 border-t-2 border-dashed ${i < active ? "border-marker" : "border-ink/30"}`} />
+              )}
+            </li>
+          ))}
+        </ol>
+
+        <button type="button" onClick={() => goTo(active + 1)} disabled={active === cards.length - 1} aria-label="Next roadmap" className={arrow}>
+          <ArrowRight className="h-5 w-5" />
+        </button>
+      </div>
+    </div>
   );
 }
