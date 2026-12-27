@@ -6,7 +6,7 @@ import { Circled } from "./Marks";
 
 export default function Hero() {
   return (
-    <section id="top" className="paper relative pt-[var(--header-h)]">
+    <section id="home" className="paper relative pt-[var(--header-h)]">
       <div className="mx-auto grid max-w-[1320px] items-center gap-x-10 gap-y-12 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-12 lg:px-10 lg:pb-16 lg:pt-12">
         <div className="lg:col-span-7">
           <h1 className="display text-[clamp(2.9rem,6.3vw,5.9rem)]">

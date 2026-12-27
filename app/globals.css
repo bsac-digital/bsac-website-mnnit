@@ -32,7 +32,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 8px);
+  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -114,13 +114,16 @@ a {
   transition: stroke-dashoffset 900ms var(--ease-pen);
   transition-delay: var(--d, 0ms);
 }
+
 .js [data-ink]:not(.is-drawn) .pen {
   stroke-dashoffset: 1;
   transition: none;
 }
+
 .js [data-ink]:not(.is-drawn) .pen-fade {
   opacity: 0;
 }
+
 .pen-fade {
   transition: opacity 500ms var(--ease-out-expo);
   transition-delay: var(--d, 0ms);
@@ -131,25 +134,52 @@ a {
 .axis-y {
   transition: transform 1000ms var(--ease-out-expo);
 }
-.axis-x { transform-origin: 50% 50%; }
-.axis-y { transform-origin: 50% 50%; }
-.js [data-ink]:not(.is-drawn) .axis-x { transform: translateY(-50%) scaleX(0); }
-.js [data-ink]:not(.is-drawn) .axis-y { transform: translateX(-50%) scaleY(0); }
+
+.axis-x {
+  transform-origin: 50% 50%;
+}
+
+.axis-y {
+  transform-origin: 50% 50%;
+}
+
+.js [data-ink]:not(.is-drawn) .axis-x {
+  transform: translateY(-50%) scaleX(0);
+}
+
+.js [data-ink]:not(.is-drawn) .axis-y {
+  transform: translateX(-50%) scaleY(0);
+}
 
 /* The hero tree draws itself on load with pure CSS. */
 @keyframes draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
 }
+
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
+
 .draw-now {
   stroke-dasharray: 1;
   animation: draw 800ms var(--ease-pen) both;
   animation-delay: var(--d, 0ms);
 }
+
 .appear-now {
   animation: rise-in 600ms var(--ease-out-expo) both;
   animation-delay: var(--d, 0ms);
@@ -157,9 +187,15 @@ a {
 
 /* Hero copy is visible from the first frame; it only settles into place. */
 @keyframes settle {
-  from { transform: translateY(14px); }
-  to { transform: none; }
+  from {
+    transform: translateY(14px);
+  }
+
+  to {
+    transform: none;
+  }
 }
+
 .lift-now {
   animation: settle 700ms var(--ease-out-expo) both;
   animation-delay: var(--d, 0ms);
@@ -167,11 +203,15 @@ a {
 
 /* Focus ticker */
 @keyframes ticker {
-  to { transform: translateX(-50%); }
+  to {
+    transform: translateX(-50%);
+  }
 }
+
 .ticker-track {
   animation: ticker 38s linear infinite;
 }
+
 .ticker:hover .ticker-track,
 .ticker:focus-within .ticker-track,
 .ticker[data-paused="true"] .ticker-track {
@@ -180,10 +220,19 @@ a {
 
 /* Live dot */
 @keyframes live {
-  0% { box-shadow: 0 0 0 0 rgb(236 140 32 / 0.55); }
-  70% { box-shadow: 0 0 0 9px rgb(236 140 32 / 0); }
-  100% { box-shadow: 0 0 0 0 rgb(236 140 32 / 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgb(236 140 32 / 0.55);
+  }
+
+  70% {
+    box-shadow: 0 0 0 9px rgb(236 140 32 / 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgb(236 140 32 / 0);
+  }
 }
+
 .live-dot {
   animation: live 1.8s var(--ease-out-expo) infinite;
 }
@@ -196,6 +245,7 @@ a {
   background-repeat: no-repeat;
   transition: background-size 300ms var(--ease-out-expo);
 }
+
 .mark-hover:hover,
 .mark-hover:focus-visible {
   background-size: 100% 0.32em;
@@ -208,40 +258,88 @@ a {
 .roadmap-item {
   scroll-margin-top: 120px;
 }
+
 @media (min-width: 1024px) {
+
   .roadmap-anchor,
   .roadmap-item {
     scroll-margin-top: 84px;
   }
 }
+
 .roadmap-item:hover {
   background-color: rgb(236 140 32 / 0.06);
 }
+
 .roadmap-item[data-done] {
   background-color: rgb(17 17 17 / 0.025);
 }
+
 @keyframes flash {
-  0%, 30% { background-color: rgb(236 140 32 / 0.35); }
-  100% { background-color: transparent; }
+
+  0%,
+  30% {
+    background-color: rgb(236 140 32 / 0.35);
+  }
+
+  100% {
+    background-color: transparent;
+  }
 }
+
 .roadmap-item.is-flash {
   animation: flash 1.8s var(--ease-out-expo);
 }
+
 @keyframes slide-in {
-  from { transform: translateX(-100%); }
-  to { transform: none; }
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: none;
+  }
 }
+
 .slide-in {
   animation: slide-in 320ms var(--ease-out-expo) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .roadmap-item.is-flash, .slide-in { animation: none; }
-  html { scroll-behavior: auto; }
-  .draw-now, .appear-now, .lift-now { animation: none; }
-  .pen, .pen-fade { transition: none; }
-  .js [data-ink]:not(.is-drawn) .pen { stroke-dashoffset: 0; }
-  .js [data-ink]:not(.is-drawn) .pen-fade { opacity: 1; }
-  .ticker-track { animation: none; }
-  .live-dot { animation: none; }
+
+  .roadmap-item.is-flash,
+  .slide-in {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .draw-now,
+  .appear-now,
+  .lift-now {
+    animation: none;
+  }
+
+  .pen,
+  .pen-fade {
+    transition: none;
+  }
+
+  .js [data-ink]:not(.is-drawn) .pen {
+    stroke-dashoffset: 0;
+  }
+
+  .js [data-ink]:not(.is-drawn) .pen-fade {
+    opacity: 1;
+  }
+
+  .ticker-track {
+    animation: none;
+  }
+
+  .live-dot {
+    animation: none;
+  }
 }

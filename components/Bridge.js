@@ -58,7 +58,7 @@ function BridgeDiagram() {
 // BSAC × School of Management Studies, on a full orange field.
 export default function Bridge() {
   return (
-    <section id="sms" className="relative border-b-2 border-ink bg-marker text-ink">
+    <section id="bsac-sms" className="relative border-b-2 border-ink bg-marker text-ink">
       <div className="mx-auto max-w-[1320px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
         <div className="grid items-center gap-x-12 gap-y-14 lg:grid-cols-12">
           <div className="lg:col-span-6">
