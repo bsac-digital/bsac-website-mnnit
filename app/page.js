@@ -49,38 +49,27 @@ export default function Home() {
 
         <FocusTicker />
 
+        <Pillars />
+
+        <RoadmapsTeaser />
+
+        <Events />
 
         <About />
 
+        <AboutMNNIT />
 
-        <Pillars />
+        <SchoolOfManagementStudies />
 
+        <FacultyInsights />
 
         <Bridge />
 
         <Formats />
 
-
-        <Events />
-
-
-        <RoadmapsTeaser />
-
-
         <Vision />
 
-
-        <AboutMNNIT />
-
-
-        <SchoolOfManagementStudies />
-
-
-        <FacultyInsights />
-
-
         <Team />
-
 
       </main>
 

@@ -79,8 +79,8 @@ export default function Header() {
   // Slide the marker under the active item.
   useEffect(() => {
     const place = () => {
-      // The Roadmaps section on the home page maps to the /roadmaps link.
-      const el = items.current[current === "/#roadmaps" ? "/roadmaps" : current];
+      // The /roadmaps pages share the Roadmaps nav item.
+      const el = items.current[current === "/roadmaps" ? "/#roadmaps" : current];
       setBar(el ? { left: el.offsetLeft, width: el.offsetWidth } : null);
     };
     place();
