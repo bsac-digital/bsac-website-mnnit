@@ -10,8 +10,6 @@ import InkObserver from "@/components/InkObserver";
 import Pillars from "@/components/Pillars";
 import RoadmapsTeaser from "@/components/RoadmapsTeaser";
 import AboutMNNIT from "@/components/AboutMNNIT";
-import SchoolOfManagementStudies from "@/components/SchoolOfManagementStudies";
-import FacultyInsights from "@/components/FacultyInsights";
 import Vision from "@/components/Vision";
 import Team from "@/components/Team";
 
@@ -58,10 +56,6 @@ export default function Home() {
         <About />
 
         <AboutMNNIT />
-
-        <SchoolOfManagementStudies />
-
-        <FacultyInsights />
 
         <Bridge />
 
