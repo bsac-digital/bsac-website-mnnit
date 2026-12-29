@@ -17,7 +17,7 @@ export default function EventCountdown() {
           : "thank you for coming";
 
   return (
-    <div className="flex items-center gap-6 border-y-2 border-ink py-6 lg:justify-end lg:border-0 lg:py-0">
+    <div className="flex items-center gap-6 border-t-2 border-ink pt-6 lg:justify-end lg:border-0 lg:py-0">
       <div className="relative">
         <svg aria-hidden viewBox="0 0 200 200" className="absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)] overflow-visible">
           <path
