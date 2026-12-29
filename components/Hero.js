@@ -12,6 +12,7 @@ export default function Hero() {
         data-fit
         className="mx-auto grid max-w-[calc(1320px/var(--fit,1))] items-center gap-x-8 gap-y-6 px-4 pb-6 pt-6 sm:px-6 sm:pt-8 lg:grid-cols-12 lg:px-10 lg:py-2"
       >
+        {/* Left content */}
         <div className="lg:col-span-7">
           <h1 className="display text-[clamp(2.9rem,6.3vw,5.9rem)]">
             <span className="lift-now block" style={{ "--d": "80ms" }}>
@@ -29,8 +30,11 @@ export default function Hero() {
             className="lift-now mt-5 max-w-[54ch] text-[clamp(1.05rem,1.35vw,1.2rem)] leading-relaxed text-ink-2"
             style={{ "--d": "520ms" }}
           >
-            The <strong className="font-bold text-ink">Business Strategy and Analytics Club</strong> of
-            the School of Management Studies, MNNIT Allahabad.
+            The{" "}
+            <strong className="font-bold text-ink">
+              Business Strategy and Analytics Club
+            </strong>{" "}
+            of the School of Management Studies, MNNIT Allahabad.
           </p>
 
           <div
@@ -54,8 +58,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[520px] lg:col-span-5">
+        {/* Right illustration - enlarged but contained */}
+        <div className="relative mx-auto w-full max-w-[600px] lg:col-span-5 lg:max-w-[600px]">
           <IssueTree className="hidden h-auto w-full sm:block" />
+
           <IssueTree
             variant="compact"
             className="mx-auto h-auto w-full max-w-[400px] sm:hidden"
@@ -63,6 +69,7 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* Bottom announcement strip */}
       <LiveStrip />
     </section>
   );
