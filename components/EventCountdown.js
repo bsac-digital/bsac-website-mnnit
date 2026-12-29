@@ -17,7 +17,7 @@ export default function EventCountdown() {
           : "thank you for coming";
 
   return (
-    <div className="flex items-center gap-6 border-y-2 border-ink py-6 lg:justify-end lg:border-0 lg:py-0">
+    <div className="flex items-center gap-6 border-t-2 border-ink pt-6 lg:justify-end lg:border-0 lg:py-0">
       <div className="relative">
         <svg aria-hidden viewBox="0 0 200 200" className="absolute -inset-4 h-[calc(100%+2rem)] w-[calc(100%+2rem)] overflow-visible">
           <path
@@ -31,7 +31,7 @@ export default function EventCountdown() {
             style={{ "--d": "300ms" }}
           />
         </svg>
-        <p className="tnum relative px-3 font-display text-[clamp(4.5rem,9vw,7rem)] font-black leading-none tracking-[-0.05em]">
+        <p className="tnum relative px-3 font-display text-[clamp(3.5rem,6vw,5rem)] font-black leading-none tracking-[-0.05em]">
           {big}
         </p>
       </div>

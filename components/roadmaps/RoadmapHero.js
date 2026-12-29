@@ -31,7 +31,7 @@ export default function RoadmapHero({ roadmap, stats, children }) {
         <div className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <p className="lift-now font-cond text-[15px] font-bold uppercase tracking-[0.2em] text-marker-deep" style={{ "--d": "60ms" }}>
-              Roadmap {String(index + 1).padStart(2, "0")} · {roadmap.kicker}
+              Roadmap {String(index + 1).padStart(2, "0")}
             </p>
             <h1 className="display lift-now mt-3 text-[clamp(3rem,8vw,6.6rem)]" style={{ "--d": "120ms" }}>
               {roadmap.name}

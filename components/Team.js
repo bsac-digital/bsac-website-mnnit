@@ -24,7 +24,7 @@ function Member({ m, i }) {
         href={m.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex items-center gap-5 py-5 text-ink no-underline transition-colors duration-200 hover:bg-paper-2/70 sm:px-2"
+        className="group flex items-center gap-5 py-5 lg:py-2.5 text-ink no-underline transition-colors duration-200 hover:bg-paper-2/70 sm:px-2"
       >
         <span className="relative flex h-16 w-16 shrink-0 items-center justify-center">
           <svg viewBox="0 0 80 80" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden>
@@ -59,8 +59,8 @@ function Member({ m, i }) {
 
 export default function Team() {
   return (
-    <section id="team" className="paper relative border-b-2 border-ink">
-      <div className="mx-auto max-w-[1320px] px-4 py-24 sm:px-6 lg:px-10 lg:py-32">
+    <section data-slide id="team" className="paper relative border-b-2 border-ink">
+      <div data-fit className="mx-auto max-w-[calc(1320px/var(--fit,1))] px-4 py-24 sm:px-6 lg:px-10 lg:py-6">
         <div className="grid gap-x-12 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-12">
             <h2 className="display text-[clamp(2.4rem,5vw,4.6rem)]">The people behind BSAC</h2>
@@ -70,13 +70,13 @@ export default function Team() {
           </div>
         </div>
 
-        <ul className="mt-16 grid border-t-2 border-ink md:grid-cols-2 md:gap-x-12" data-ink>
+        <ul className="mt-16 grid border-t-2 lg:mt-5 border-ink md:grid-cols-2 md:gap-x-12 lg:grid-cols-3" data-ink>
           {team.map((m, i) => (
             <Member key={m.name} m={m} i={i} />
           ))}
         </ul>
 
-        <div id="web-team" className="mt-20 grid gap-x-12 gap-y-6 scroll-mt-[calc(var(--header-h)+24px)] md:grid-cols-12">
+        <div id="web-team" className="mt-20 lg:mt-6 grid gap-x-12 gap-y-6 scroll-mt-[calc(var(--header-h)+24px)] md:grid-cols-12">
           <div className="md:col-span-5">
             <h3 className="display text-[clamp(2rem,3.6vw,3rem)]">Web Team</h3>
             <p className="mt-3 font-hand text-[1.3rem] leading-snug text-marker-deep">The people who build and run this website.</p>
