@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +9,9 @@ function Row({ copy }) {
     <ul className="flex shrink-0 items-center" aria-hidden={copy || undefined}>
       {focus.map((f) => (
         <li key={f} className="flex items-center">
-          <span className="display px-6 text-[clamp(1.8rem,3.6vw,3rem)] whitespace-nowrap">{f}</span>
+          <span className="display px-6 text-[clamp(1.8rem,3.6vw,3rem)] whitespace-nowrap">
+            {f}
+          </span>
           <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0" aria-hidden>
             <circle cx="6" cy="6" r="5" fill="var(--color-marker)" />
           </svg>
@@ -21,13 +24,15 @@ function Row({ copy }) {
 function PauseIcon({ paused }) {
   return (
     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
-      {paused ? <path d="M8 5.5v13l10.5-6.5z" /> : <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />}
+      {paused ? (
+        <path d="M8 5.5v13l10.5-6.5z" />
+      ) : (
+        <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+      )}
     </svg>
   );
 }
 
-// The club's seven focus areas run past like a ticker tape.
-// Stops offscreen, on hover or focus, and with its own pause control.
 export default function FocusTicker() {
   const ref = useRef(null);
   const [visible, setVisible] = useState(true);
@@ -36,7 +41,11 @@ export default function FocusTicker() {
   useEffect(() => {
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
+
+    const io = new IntersectionObserver(([e]) =>
+      setVisible(e.isIntersecting)
+    );
+
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -45,16 +54,18 @@ export default function FocusTicker() {
     <section
       ref={ref}
       aria-labelledby="focus-title"
-      className="ticker relative overflow-hidden border-b-2 border-ink bg-paper py-5"
+      className="ticker relative overflow-hidden border-b-2 border-ink bg-paper py-2 sm:py-3"
       data-paused={!visible || stopped}
     >
       <h2 id="focus-title" className="sr-only">
         Our focus: {focus.join(", ")}
       </h2>
+
       <div className="ticker-track flex w-max" aria-hidden>
         <Row />
         <Row copy />
       </div>
+
       <button
         type="button"
         onClick={() => setStopped((v) => !v)}

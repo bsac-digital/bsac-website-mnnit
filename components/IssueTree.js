@@ -14,22 +14,22 @@ const BRANCHES = [
 const LAYOUTS = {
   wide: {
     w: 560,
-    h: 620,
+    h: 560,
     root: { x: 90, y: 18, w: 380, h: 96, size: 24, lines: [46, 78] },
     trunk: ["M280 114v42", "M76 156H484"],
     box: { w: 126, h: 50, size: 20 },
-    leaf: { size: 17, gap: 52, first: 86 },
+    leaf: { size: 17, gap: 52, first: 62 },
     cols: [
       { x: 76, top: 190, drop: "M76 156v34" },
       { x: 212, top: 190, drop: "M212 156v34" },
       { x: 348, top: 190, drop: "M348 156v34" },
       { x: 484, top: 190, drop: "M484 156v34" },
     ],
-    synth: (stem, end) => `M${stem} ${end} C ${stem} ${end + 66}, 280 452, 280 516`,
+    synth: (stem, end) => `M${stem} ${end} C ${stem} ${end + 44}, 280 412, 280 456`,
     synthFrom: [0, 1, 2, 3],
-    answer: { y: 516, size: 25 },
-    mece: { x: 548, y: 283, tick: "M498 270c2 2 4 5 6 7 4-6 8-11 14-15" },
-    note: { x: 394, y: 610, arrow: "M388 600c-4-4-6-7-8-12m0 0-1 8m1-8 7 3" },
+    answer: { y: 456, size: 25 },
+    mece: { x: 548, y: 136, tick: "M478 128c2 2 4 5 6 7 4-6 8-11 14-15" },
+    note: { x: 394, y: 550, arrow: "M388 540c-4-4-6-7-8-12m0 0-1 8m1-8 7 3" },
   },
   compact: {
     w: 360,
