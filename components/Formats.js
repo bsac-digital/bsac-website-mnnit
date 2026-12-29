@@ -1,12 +1,11 @@
 import { formats } from "@/lib/content";
 import Glyph from "./Glyphs";
-import { ArrowRight } from "./Icons";
 import { Highlight } from "./Marks";
 
 export default function Formats() {
   return (
-    <section id="what-we-do" className="paper relative border-b-2 border-ink">
-      <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 lg:px-10">
+    <section data-slide id="what-we-do" className="paper relative border-b-2 border-ink">
+      <div data-fit className="mx-auto max-w-[calc(1320px/var(--fit,1))] px-4 py-12 sm:px-6 lg:px-10 lg:py-6">
         <h2 className="display max-w-[16ch] text-[clamp(2.6rem,5.6vw,5.2rem)]">
           From ideas to <Highlight>execution.</Highlight>
         </h2>
@@ -29,14 +28,6 @@ export default function Formats() {
             </li>
           ))}
         </ul>
-
-        <a
-          href="#events"
-          className="group mt-12 inline-block font-display text-xl font-extrabold tracking-tight text-ink no-underline"
-        >
-          <span className="mark-hover">See them live at NEXAURA 2026</span>{" "}
-          <ArrowRight className="inline h-5 w-5 align-[-0.2em] transition-transform duration-200 group-hover:translate-x-1" />
-        </a>
       </div>
     </section>
   );
