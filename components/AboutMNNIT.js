@@ -34,8 +34,8 @@ function Joint() {
 export default function AboutMNNIT() {
   const [mnnit, sms, club] = chain;
   return (
-    <section className="paper relative border-b-2 border-ink">
-      <div className="mx-auto grid max-w-[var(--page-max,1320px)] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-10">
+    <section data-slide className="paper relative border-b-2 border-ink">
+      <div data-fit className="mx-auto grid max-w-[calc(1320px/var(--fit,1))] items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-10 lg:py-6">
         <div>
           <h2 className="display text-[clamp(2.4rem,4.6vw,4.2rem)]">Where BSAC belongs</h2>
           <p className="mt-4 font-hand text-[1.4rem] leading-snug text-marker-deep">One institute. One school. One club that learns by doing.</p>
