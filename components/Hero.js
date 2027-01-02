@@ -59,7 +59,7 @@ export default function Hero() {
         </div>
 
         {/* Right illustration - enlarged but contained */}
-        <div className="relative mx-auto w-full max-w-[600px] lg:col-span-5 lg:max-w-[600px]">
+        <div className="relative mx-auto w-full max-w-[600px] lg:col-span-5 lg:max-w-[600px] lg:origin-right lg:scale-[1.35]">
           <IssueTree className="hidden h-auto w-full sm:block" />
 
           <IssueTree
